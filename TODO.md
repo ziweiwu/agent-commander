@@ -21,7 +21,7 @@ cannot rot, and INV-10 has already demonstrated what rot looks like here.**
 
 ## Tier 1 — remove the invariant rather than test it
 
-### 1. Make illegal states unrepresentable, starting with INV-9
+### 1. Make illegal states unrepresentable, starting with INV-9 — done
 
 Turn runtime-checked properties into ones the compiler enforces. This is the
 only technique here that costs nothing at runtime and cannot drift, and Rust is
