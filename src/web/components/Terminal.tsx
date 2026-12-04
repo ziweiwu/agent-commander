@@ -191,6 +191,16 @@ function usePaneInput(options: PaneTermOptions): PaneInput {
  * container that never gains a width would otherwise leave the pane blank for
  * good, which is a worse answer than a mis-measured one.
  *
+ * The width waited on is the *container's* — the wrap's parent, which is what
+ * `rescale` sizes the pane against — not the wrap's own. On the Attach tab the
+ * wrap shrink-wraps its content (`align-self: flex-start` in a centring
+ * column), so before xterm is in it, it is 0 wide however much room there is.
+ * Asking the wrap made every Attach tab wait out all the attempts — 30 frames,
+ * two seconds on a loaded machine — with the pane 0 high, and then drop it in
+ * at full height, shoving the composer below it down the panel. A phone that
+ * had already focused the box saw its field, and its focus ring, leave the
+ * screen with nothing pressed (`audit:a11y` 2.4.7).
+ *
  * `onOpen` is what the surface does with a terminal that is now in the DOM —
  * the Attach tab focuses it and asks for a repaint, the Chat tab's peek only
  * attaches. Shared because the wait is the part that was got wrong once.
@@ -203,9 +213,10 @@ export function openWhenSized(
 ): () => void {
   let cancelled = false
   let attempts = 0
+  const container = wrap.parentElement ?? wrap
   const attempt = (): void => {
     if (cancelled || term.disposed) return
-    if (wrap.clientWidth === 0 && attempts < MAX_SIZING_ATTEMPTS) {
+    if (container.clientWidth === 0 && attempts < MAX_SIZING_ATTEMPTS) {
       attempts += 1
       requestAnimationFrame(attempt)
       return
