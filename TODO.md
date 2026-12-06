@@ -149,7 +149,7 @@ render can.
 enumerates the controls on the agent screen and fails on one nobody wrote
 down, which is what caught the picture button (§14) on the way in.
 
-### 8. The composer's growth cap is a desktop number applied to a phone
+### 8. The composer's growth cap is a desktop number applied to a phone — done
 
 **Filed 2026-09-13, from a user report: "chat box too big" on mobile. Done.**
 The cap is `min(180px, calc(var(--vvh, 100dvh) * 0.35))` and the `Math.min` is
