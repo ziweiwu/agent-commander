@@ -191,7 +191,7 @@ with the screen.
 leaves the last message visible; `npm run audit:workspace` does not regress; and
 the number appears once.
 
-### 9. Tune the palette against real theme gradients, not synthetic ramps
+### 9. Tune the palette against real theme gradients, not synthetic ramps — done
 
 **Filed 2026-09-13, requested. Done.** Five source palettes — Dracula,
 Monokai, Nord, Solarized, One Dark — were measured in OKLCH from canonical
